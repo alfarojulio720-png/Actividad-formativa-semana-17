@@ -1,0 +1,45 @@
+<h1>Lista de Categorías</h1>
+<table border="1">
+    <tr>
+        <th>Nombre</th>
+    </tr>
+    {% for categoria in categorias %}
+    <tr>
+        <td>{{ categoria.nombre }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="{% url 'agregar_categoria' %}">Agregar Nueva Categoría</a>
+
+<h1>Agregar Nueva Categoría</h1>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar</button>
+</form>
+<a href="{% url 'lista_categorias' %}">Volver</a>
+
+<h1>Lista de Productos</h1>
+<table border="1">
+    <tr>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Categoría</th>
+    </tr>
+    {% for producto in productos %}
+    <tr>
+        <td>{{ producto.nombre }}</td>
+        <td>{{ producto.precio }}</td>
+        <td>{{ producto.categoria.nombre }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="{% url 'agregar_producto' %}">Agregar Nuevo Producto</a>
+
+<h1>Agregar Nuevo Producto</h1>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar</button>
+</form>
+<a href="{% url 'lista_productos' %}">Volver</a>
